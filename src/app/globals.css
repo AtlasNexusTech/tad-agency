@@ -1,0 +1,40 @@
+@import "tailwindcss";
+
+@theme {
+  --color-forest-50: #f2f7f4;
+  --color-forest-100: #dff0e5;
+  --color-forest-500: #2d5856;
+  --color-forest-700: #1a3b3a;
+  --color-forest-900: #0d2423;
+  --color-sand-50: #fdf9f3;
+  --color-sand-100: #faf0e0;
+  --color-sand-200: #f5e6d0;
+  --color-sand-300: #e8d5b7;
+  --color-sand-500: #c4a97d;
+  --color-ocean-400: #5b9bd5;
+  --color-ocean-700: #2e5a88;
+  --font-family-display: Georgia, serif;
+  --font-family-body: Inter, system-ui, sans-serif;
+}
+
+@layer base {
+  html { scroll-behavior: smooth; }
+  body { 
+    @apply bg-sand-50 text-forest-900;
+    font-family: var(--font-family-body);
+  }
+  h1, h2, h3 { font-family: var(--font-family-display); }
+}
+
+@layer components {
+  .btn-primary {
+    @apply bg-forest-500 text-white px-6 py-3 rounded-lg font-semibold 
+           hover:bg-forest-700 transition-all duration-200 
+           shadow-lg hover:shadow-xl;
+  }
+  .btn-outline {
+    @apply border-2 border-forest-500 text-forest-500 px-6 py-3 rounded-lg font-semibold
+           hover:bg-forest-500 hover:text-white transition-all duration-200;
+  }
+  .section-padding { @apply px-4 sm:px-6 lg:px-8 py-16 md:py-24; }
+}
